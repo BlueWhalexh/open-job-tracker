@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Job Tracker · 求职工作台</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span>OJT</span><strong>求职工作台</strong></a>
+      <nav><button id="sync-all" class="nav-primary" type="button">同步待处理记录</button><button id="open-base" type="button">打开飞书表格 ↗</button><button id="open-setup" type="button">飞书配置</button><a href="settings.html">设置与连接</a></nav>
+    </header>
+    <main>
+      <section class="hero compact-hero">
+        <div><p class="eyebrow">APPLICATION LEDGER</p><h1>把每次投递，<br />变成可跟进的进展。</h1></div>
+        <div class="hero-note"><span id="today"></span><p>本地数据为准<br />飞书自动同步</p></div>
+      </section>
+
+      <section id="stats" class="stats" aria-label="求职统计"></section>
+
+      <section id="sync-summary" class="sync-summary" aria-live="polite">
+        <div><span class="pulse-dot"></span><strong>正在读取同步状态</strong><small>本地记录是权威来源，飞书是同步副本</small></div>
+        <button id="show-sync-issues" class="quiet" type="button">查看待处理</button>
+      </section>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div class="filters">
+            <label class="sr-only" for="search">搜索求职记录</label><input id="search" type="search" aria-label="搜索求职记录" placeholder="搜索公司、职位、城市或标签" />
+            <label class="sr-only" for="status-filter">按求职状态筛选</label>
+            <select id="status-filter"><option value="">全部状态</option></select>
+            <label class="sr-only" for="channel-filter">按渠道筛选</label>
+            <select id="channel-filter"><option value="">全部渠道</option></select>
+            <label class="sr-only" for="sync-filter">按同步状态筛选</label>
+              <select id="sync-filter"><option value="">全部同步状态</option><option value="actionable">全部待处理</option><option value="local">仅本地</option><option value="pending">待同步</option><option value="syncing">同步中</option><option value="synced">已同步</option><option value="failed">同步失败</option></select>
+          </div>
+          <div class="tools">
+            <span id="result-count" class="result-count">0 条记录</span>
+            <button id="clear-filters" class="quiet hidden" type="button">清除筛选</button>
+            <div class="segmented"><button data-view="table" class="active" aria-pressed="true">列表</button><button data-view="board" aria-pressed="false">看板</button></div>
+            <button id="export-csv" class="quiet">导出 CSV</button>
+            <button id="export-json" class="quiet">备份 JSON</button>
+            <label class="quiet file-button">导入 JSON<input id="import-json" type="file" accept="application/json" /></label>
+          </div>
+        </div>
+        <div id="empty" class="empty hidden"><strong>还没有求职记录</strong><p>打开招聘页面，点击扩展图标开始记录。</p></div>
+        <div id="filtered-empty" class="empty filtered-empty hidden"><strong>没有符合当前条件的记录</strong><p>换个关键词，或清除当前筛选条件。</p><button id="clear-filter-empty" class="button secondary" type="button">清除全部筛选</button></div>
+        <div id="table-view" class="table-wrap"><table><thead><tr><th scope="col">公司 / 职位</th><th scope="col">状态</th><th scope="col">投递日期</th><th scope="col">渠道</th><th scope="col">同步</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead><tbody id="records-body"></tbody></table></div>
+        <div id="board-view" class="board hidden"></div>
+      </section>
+    </main>
+
+    <dialog id="edit-dialog">
+      <form id="edit-form" method="dialog">
+        <header><div><p class="eyebrow">EDIT RECORD</p><h2>编辑求职记录</h2></div><button value="cancel" class="close" aria-label="关闭">×</button></header>
+        <input name="id" type="hidden" />
+        <div class="grid two"><label>公司<input name="company" required /></label><label>职位<input name="role" required /></label></div>
+        <div class="grid three"><label>城市<input name="city" /></label><label>招聘类型<select name="recruitmentType"><option value="">未设置</option><option>校招</option><option>社招</option><option>实习</option><option>其他</option></select></label><label>渠道<input name="channel" /></label></div>
+        <div class="grid three"><label>状态<select name="status" id="edit-status"></select></label><label>投递日期<input name="appliedAt" type="date" /></label><label>状态更新时间<input name="statusUpdatedAt" type="date" /></label></div>
+        <label>职位链接<input name="jobUrl" type="url" required /></label>
+        <div class="grid two"><label>薪资（可选）<input name="salary" /></label><label>标签<input name="tags" /></label></div>
+        <label>备注<textarea name="notes" rows="4"></textarea></label>
+        <footer><span class="save-hint">保存后会加入飞书同步队列</span><button value="cancel" class="button secondary">取消</button><button id="save-edit" value="default" class="button primary">保存更改</button></footer>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

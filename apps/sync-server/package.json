@@ -1,0 +1,25 @@
+{
+  "name": "@jobtracker/sync-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "jobtracker": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/cli.ts start",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@jobtracker/core": "workspace:*",
+    "@jobtracker/feishu-adapter": "workspace:*",
+    "@jobtracker/sync-contract": "workspace:*",
+    "@larksuite/cli": "1.0.82"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.8",
+    "tsx": "^4.20.3"
+  }
+}

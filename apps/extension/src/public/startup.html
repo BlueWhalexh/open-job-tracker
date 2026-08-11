@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>启动本机服务 · Open Job Tracker</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <header class="topbar"><a href="settings.html">返回设置</a><span>启动本机服务</span></header>
+    <main class="startup-page">
+      <section class="intro startup-intro">
+        <p class="eyebrow">LOCAL SERVICE</p>
+        <h1>让同步服务，<br />随 Windows 启动。</h1>
+        <p>浏览器扩展不能直接运行电脑上的程序。发布目录提供一次性安装脚本，安装后无需每次手动启动。</p>
+      </section>
+      <section class="connect-card startup-card">
+        <div class="connect-copy"><p class="index">RECOMMENDED</p><h2>安装自动启动</h2><p>打开 <strong>dist/jobtracker-cli-win-x64</strong>，双击“安装并自动启动 JobTracker.cmd”。它会立即启动服务，并在以后登录 Windows 时自动启动。</p></div>
+        <ol class="startup-steps">
+          <li><span>01</span><div><strong>双击安装脚本</strong><small>只需要执行一次；不会修改飞书凭证。</small></div></li>
+          <li><span>02</span><div><strong>返回此页重新检查</strong><small>设置页会自动检测服务恢复。</small></div></li>
+        </ol>
+        <div class="startup-actions">
+          <a class="button primary" href="http://127.0.0.1:17321" target="_blank" rel="noreferrer">服务已启动？打开配置中心</a>
+          <a class="button secondary" href="settings.html">返回并重新检查</a>
+        </div>
+        <p class="muted">临时使用也可以双击“启动 JobTracker.cmd”。若不再需要开机启动，运行“取消自动启动 JobTracker.cmd”。</p>
+      </section>
+    </main>
+  </body>
+</html>

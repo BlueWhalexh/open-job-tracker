@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Job Tracker · 设置</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="dashboard.html">返回工作台</a>
+      <span>设置与连接</span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">OPEN JOB TRACKER</p>
+        <h1>一次确认，<br />连接飞书。</h1>
+        <p>JobTracker 本机助手由浏览器按需自动启动；飞书凭证始终由独立 CLI profile 管理，不会进入扩展。</p>
+      </section>
+
+      <section class="connect-card" aria-labelledby="connect-title">
+        <div class="connect-copy">
+          <p class="index">CONNECTION</p>
+          <h2 id="connect-title">连接飞书多维表格</h2>
+          <p>点击后依次检查本机助手、打开飞书官方授权页并连接 Base。已完成的步骤会自动跳过。</p>
+        </div>
+        <div class="connect-actions">
+          <button id="connect-feishu" class="button primary connect-button" type="button">连接飞书</button>
+          <button id="open-base" class="button secondary" type="button">打开飞书表格 ↗</button>
+        </div>
+        <div id="connection-steps" class="connection-steps" aria-label="连接进度">
+          <div class="connection-step" data-step="host"><span>01</span><div><strong>本机助手</strong><small id="host-step-state">正在检查</small></div></div>
+          <div class="connection-step" data-step="feishu"><span>02</span><div><strong>飞书授权</strong><small id="feishu-step-state">等待连接</small></div></div>
+          <div class="connection-step" data-step="base"><span>03</span><div><strong>多维表格</strong><small id="base-step-state">等待连接</small></div></div>
+        </div>
+        <div id="flow-status" class="flow-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><strong id="health">正在检查本机助手</strong><p id="flow-copy">通常只需点击一次“连接飞书”。</p></div>
+        </div>
+        <div id="base-panel" class="base-panel hidden">
+          <div id="base-recommended" class="base-recommended">
+            <div><strong>推荐：自动创建求职记录表</strong><small>自动建立字段、日期和状态选项，创建后立即连接。</small></div>
+            <button id="create-base" class="button primary" type="button">自动创建推荐表格</button>
+          </div>
+          <details id="existing-base" class="existing-base">
+            <summary>高级：连接已有多维表格</summary>
+            <div class="existing-base-form">
+              <label>飞书多维表格链接<input id="base-url" type="url" placeholder="https://…/base/…?table=…" /></label>
+              <button id="save-base" class="button secondary" type="button">连接这张多维表格</button>
+            </div>
+          </details>
+        </div>
+        <div class="connection-links">
+          <button id="retry-host" class="text-button" type="button">重新检测本机助手</button>
+          <button id="change-base" class="text-button" type="button">更换多维表格</button>
+        </div>
+      </section>
+
+      <details class="panel preferences" open>
+        <summary><span><small>CAPTURE DEFAULTS</small>记录偏好</span><span class="summary-hint">自动保存</span></summary>
+        <form id="settings-form">
+          <div class="switch-row"><div><strong>自动同步</strong><small>保存记录后自动提交到飞书</small></div><input name="autoSync" type="checkbox" aria-label="自动同步" /></div>
+          <div class="switch-row"><div><strong>显示薪资字段</strong><small>只影响捕获表单，不删除已有数据</small></div><input name="showSalary" type="checkbox" aria-label="捕获表单显示薪资" /></div>
+          <div class="defaults-grid">
+            <label>默认招聘类型
+              <select name="defaultRecruitmentType" aria-label="默认招聘类型"><option value="">未设置</option><option>校招</option><option>社招</option><option>实习</option><option>其他</option></select>
+            </label>
+            <label>默认标签
+              <input name="defaultTags" type="text" aria-label="默认标签" placeholder="秋招" />
+              <small>多个标签用逗号分隔；识别不确定时保留默认值。</small>
+            </label>
+          </div>
+          <footer><span id="message" role="status" aria-live="polite"></span></footer>
+        </form>
+      </details>
+
+    </main>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

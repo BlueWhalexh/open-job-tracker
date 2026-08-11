@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Open Job Tracker",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt4kSaozjL4P809l0bvl7Wr7gcf3SImuxxY9ckJ8+vYd1d81xEf5x5cPC0DNHdBdbaFVOl1HIIHO27wiBYcV9c7KVHQnZxV/Ml1QESp/m2UUEetad49GXI6ySRaFjMs48eUoN3efGdYgVdr4i8PUzEBS+QUomn+2wHw79lQb5LRPpoU2sXlsL8aAneO0zc0AhmiJOtQucI2qMoJKCPVzCGV0JC9175+D5Lf8U+cu09tIJYNOnBC+oHRZopTEdJROadcQ1NrXKDv+/iLVqVAos5iqsztUMaj93OzuF+AoZo4AFNdMha/uXobdit9UUCRbbktcUxiH/3M00DUDn0dGfMwIDAQAB",
+  "description": "本地优先的求职记录管理器，可同步到你自己的飞书多维表格。",
+  "action": {
+    "default_title": "记录当前职位",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "tabs", "alarms", "scripting", "nativeMessaging"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "settings.html"
+}

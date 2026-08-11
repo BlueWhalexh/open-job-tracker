@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Job Tracker · 本地配置中心</title>
+    <link rel="stylesheet" href="/setup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">LOCAL CONTROL ROOM</p>
+          <h1>求职记录同步台</h1>
+          <p class="subtitle">凭证只留在这台电脑。扩展只拿到本机配对令牌。</p>
+        </div>
+        <div id="service-state" class="status-pill">正在检查</div>
+      </header>
+
+      <section id="next-action" class="next-action" aria-live="polite">
+        <div><p class="section-index">NEXT ACTION</p><strong id="next-action-title">正在判断下一步</strong><span id="next-action-copy">读取本地服务、飞书授权和 Base 状态…</span></div>
+        <button id="refresh-state" class="button secondary" type="button">重新检测</button>
+      </section>
+
+      <section class="layout">
+        <aside class="rail">
+          <div class="step done" data-step="service"><span>01</span><div><strong>本地服务</strong><small>当前页面已连接</small></div></div>
+          <div class="step active" data-step="auth"><span>02</span><div><strong>飞书授权</strong><small>CLI 登录状态</small></div></div>
+          <div class="step" data-step="base"><span>03</span><div><strong>Base 与字段</strong><small>目标和表结构</small></div></div>
+          <div class="step" data-step="pairing"><span>04</span><div><strong>浏览器连接</strong><small>自动确认状态</small></div></div>
+        </aside>
+
+        <div class="panel-stack">
+          <section class="panel">
+            <div class="panel-heading">
+              <div><p class="section-index">02—03 / FEISHU &amp; BASE</p><h2>飞书多维表格</h2><p class="panel-copy">先完成授权，再保存 Base 目标并测试权限与字段。</p></div>
+              <div class="heading-actions"><button id="diagnose" class="button secondary" type="button">测试连接</button><button id="ensure-schema" class="button secondary" type="button">补齐默认字段</button></div>
+            </div>
+            <section class="cli-connect" aria-labelledby="cli-title">
+              <div class="cli-heading"><div><span class="recommended">推荐</span><h3 id="cli-title">使用本机飞书 CLI</h3><p>无需在 JobTracker 里重复填写 App Secret，直接使用本机飞书登录态。</p></div><div id="cli-state" class="status-pill">正在检测</div></div>
+              <div class="cli-actions">
+                <button id="cli-login" class="button secondary" type="button">授权飞书 CLI</button>
+                <button id="cli-finish" class="button primary hidden" type="button">检查授权状态</button>
+              </div>
+              <label>多维表格链接<input id="lark-base-url" type="url" placeholder="https://example.feishu.cn/base/...?table=tbl..." /></label>
+              <div class="inline-actions"><button id="resolve-base" class="button primary" type="button">保存 Base 目标</button><button id="open-base" class="button secondary hidden" type="button">直接打开多维表格 ↗</button><span id="cli-message" role="status"></span></div>
+            </section>
+            <details class="legacy-config">
+              <summary>兼容模式：使用自建应用 App ID / App Secret</summary>
+            <form id="config-form">
+              <div class="grid two">
+                <label>App ID<input name="appId" autocomplete="off" placeholder="cli_xxxxxxxxxxxxxxxx" /></label>
+                <label>App Secret<input name="appSecret" type="password" autocomplete="new-password" placeholder="仅保存在本机" /></label>
+              </div>
+              <label>多维表格链接<input name="baseLink" type="url" placeholder="https://example.feishu.cn/base/...?table=tbl..." /></label>
+              <div class="grid two">
+                <label>App Token<input name="appToken" autocomplete="off" placeholder="bascn..." /></label>
+                <label>Table ID<input name="tableId" autocomplete="off" placeholder="tbl..." /></label>
+              </div>
+              <details>
+                <summary>高级设置</summary>
+                <label>API 地址<input name="baseUrl" type="url" placeholder="https://open.feishu.cn" /></label>
+                <div class="grid two">
+                  <label>最大重试次数<input name="maxAttempts" type="number" min="1" max="20" value="6" /></label>
+                  <label>基础重试间隔（毫秒）<input name="baseDelayMs" type="number" min="100" value="1000" /></label>
+                </div>
+              </details>
+              <div class="actions">
+                <button class="button primary" type="submit">保存本机配置</button>
+                <p id="save-message" role="status"></p>
+              </div>
+            </form>
+            </details>
+          </section>
+
+          <section class="panel compact">
+            <div><p class="section-index">04 / BROWSER</p><h2>浏览器扩展</h2><p id="pairing-summary" class="panel-copy">请从扩展设置点击“连接飞书”，本机确认后会自动回填。</p></div>
+            <div id="browser-state" class="browser-state"><span class="state-mark" aria-hidden="true"></span><div><strong>等待扩展发起连接</strong><p>无需复制任何内容；本页会在本机确认后识别已连接的浏览器。</p></div></div>
+            <details class="manual-pairing">
+              <summary>故障恢复：使用一次性配对码</summary>
+              <div class="pairing-card">
+                <div><small>当前一次性配对码</small><strong id="pairing-code">••••••••</strong></div>
+                <p>仅在扩展的自动确认页无法打开时使用；成功后该码会立即轮换。</p>
+              </div>
+            </details>
+          </section>
+
+          <section id="diagnostic-panel" class="panel compact hidden" aria-live="polite"></section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/setup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "open-job-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "check": "pnpm -r check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm build && playwright test",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "test:live:e2e": "pnpm build && playwright test --config playwright.live.config.ts",
+    "package": "pnpm build && node scripts/package.mjs",
+    "jobtracker": "pnpm --filter @jobtracker/sync-server cli",
+    "dev:server": "pnpm --filter @jobtracker/sync-server dev",
+    "dev:extension": "pnpm --filter @jobtracker/extension dev"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "@types/chrome": "^0.0.326",
+    "@types/node": "^22.17.0",
+    "archiver": "^7.0.1",
+    "esbuild": "^0.25.8",
+    "jsdom": "^26.1.0",
+    "postject": "1.0.0-alpha.6",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

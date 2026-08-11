@@ -1,0 +1,19 @@
+{
+  "name": "@jobtracker/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "dev": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@jobtracker/core": "workspace:*",
+    "@jobtracker/parsers": "workspace:*",
+    "@jobtracker/sync-contract": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.8"
+  }
+}

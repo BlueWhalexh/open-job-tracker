@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>记录当前职位</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell" aria-labelledby="popup-title">
+      <header class="popup-header">
+        <div>
+          <p class="eyebrow">OPEN JOB TRACKER · CAPTURE</p>
+          <h1 id="popup-title">记录当前职位</h1>
+        </div>
+        <nav class="header-actions" aria-label="弹窗快捷入口">
+          <button id="settings" class="text-button" type="button">设置</button>
+          <button id="dashboard" class="text-button primary-link" type="button">打开工作台 <span aria-hidden="true">→</span></button>
+        </nav>
+      </header>
+
+      <section id="form-readiness" class="readiness" aria-label="填写状态">
+        <span class="readiness-mark" aria-hidden="true"></span>
+        <div>
+          <strong>表单已就绪</strong>
+          <span>页面识别在后台补全，你可随时手动填写。</span>
+        </div>
+      </section>
+
+      <section class="status-board" aria-label="采集状态">
+        <div class="status-row">
+          <span class="status-label">页面识别</span>
+          <div id="capture-state" class="notice loading" role="status" aria-live="polite">正在识别当前页面…</div>
+        </div>
+        <div class="status-row">
+          <span class="status-label">本机草稿</span>
+          <div id="draft-state" class="notice neutral" role="status" aria-live="polite">输入后立即自动保存</div>
+        </div>
+        <div class="status-row">
+          <span class="status-label">正式记录</span>
+          <div id="save-state" class="notice neutral" role="status" aria-live="polite">尚未正式保存</div>
+        </div>
+      </section>
+
+      <section id="candidate-panel" class="candidate-panel hidden" aria-labelledby="candidate-title">
+        <div class="candidate-heading">
+          <div><p class="eyebrow">RECOGNIZED OPTIONS</p><h2 id="candidate-title">勾选本次要保存的职位</h2></div>
+          <span id="candidate-count" class="candidate-count"></span>
+        </div>
+        <p class="candidate-help">复选框决定是否保存；点击职位内容可切换右侧表单并逐条修改。取消勾选后仍可随时恢复。</p>
+        <div id="candidate-list" class="candidate-list" role="list"></div>
+      </section>
+
+      <form id="job-form" novalidate>
+        <fieldset>
+          <legend><span>01</span> 职位信息</legend>
+          <div class="grid two">
+            <label data-field="company"><span>公司 <em aria-hidden="true">必填</em><i aria-live="polite"></i></span><input name="company" autocomplete="organization" required /></label>
+            <label data-field="role"><span>职位 <em aria-hidden="true">必填</em><i aria-live="polite"></i></span><input name="role" aria-label="职位" autocomplete="organization-title" required /></label>
+          </div>
+          <div class="grid two">
+            <label data-field="city"><span>城市 <i aria-live="polite"></i></span><input name="city" aria-label="城市" autocomplete="address-level2" /><span id="city-options" class="city-options hidden" role="group" aria-label="识别到的城市选项"></span></label>
+            <label data-field="recruitmentType"><span>招聘类型 <i aria-live="polite"></i></span>
+              <select name="recruitmentType"><option value="">未设置</option><option>校招</option><option>社招</option><option>实习</option><option>其他</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> 投递进度</legend>
+          <div class="grid two">
+            <label data-field="status"><span>当前状态 <i aria-live="polite"></i></span><select name="status" id="status"></select></label>
+            <label><span>状态更新时间</span><input name="statusUpdatedAt" type="date" /></label>
+          </div>
+          <label><span>投递日期</span><input name="appliedAt" type="date" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> 补充信息</legend>
+          <label data-field="salary" id="salary-field"><span>薪资（可选）<i aria-live="polite"></i></span><input name="salary" /></label>
+          <label><span>标签</span><input name="tags" placeholder="Java, 后端, 秋招" /></label>
+          <label><span>备注</span><textarea name="notes" rows="3" placeholder="面试安排、联系人或需要跟进的事项"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span> 来源信息</legend>
+          <div class="grid two source-grid">
+            <label data-field="channel"><span>渠道 <i aria-live="polite"></i></span><input name="channel" /></label>
+            <label data-field="jobUrl"><span>职位链接 <em aria-hidden="true">必填</em><i aria-live="polite"></i></span><input name="jobUrl" type="url" inputmode="url" required /></label>
+          </div>
+        </fieldset>
+
+        <footer>
+          <div class="capture-actions">
+            <button id="reread" class="button quiet" type="button">重新识别</button>
+            <button id="pick-page" class="button quiet" type="button">从页面点选</button>
+          </div>
+          <div class="save-actions">
+            <button id="local-save" class="button secondary save-button" type="button">只保存到工作台</button>
+            <button id="sync-save" class="button primary save-button" type="submit">保存到工作台并同步</button>
+          </div>
+        </footer>
+      </form>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
